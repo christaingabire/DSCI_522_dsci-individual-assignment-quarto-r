@@ -12,10 +12,12 @@ format:                        # 4.1: table of contents
 bibliography: references.bib   # 4.2: references
 execute:                       # 4.7: hide the code
   echo: false
+  message: false
 ---
 
 
 ```{r}
+#| message: false
 library(tidyverse)
 ```
 
@@ -39,9 +41,7 @@ knitr [@knitr], tidyverse [@tidyverse], and Quarto [@Allaire_Quarto_2022].
 
 # Results
 
-![](../results/horse_pops_plot.png)
-
-Figure 1: Horse populations for all provinces in Canada from 1906 - 1972.
+![Horse populations for all provinces in Canada from 1906 - 1972.](../results/horse_pops_plot.png){#fig-horse-pop}
 
 We can see from @fig-horse-pop that Ontario, Saskatchewan and Alberta 
 have had the highest horse populations in Canada. 
@@ -56,11 +56,11 @@ Suppose we were interested in looking in more closely at the province
 with the highest spread (in terms of standard deviation) of horse populations. 
 We present the standard deviations in @tbl-horse-sd.
 
-Table 1. Standard deviation of historical (1906-1972) horse populations for each Canadian province.
 
 ```{r}
 #| label: tbl-horse-sd
 #| tbl-cap: Standard deviation of historical (1906-1972) horse populations for each Canadian province.
+#| message: false
 
 horses_sd_table <- read_csv("../results/horses_sd.csv")
 largest_sd <- horses_sd_table$Province[1]
@@ -72,10 +72,6 @@ Note that we define standard deviation (of a sample) as
 $$s = \sqrt{\frac{\sum_{i=1}^N (x_i - \overline{x})^2}{N-1} }$$
 
 Additionally, note that in @tbl-horse-sd we consider the sample standard deviation of the number of horses during the same time span as @fig-horse-pop.
-
-![Horse populations for all provinces in Canada from 1906 - 1972.](../results/horse_pops_plot.png){#fig-horse-pop}
-
-Figure 2: Horse populations for the province with the largest standard deviation
 
 In @fig-largest-sd we zoom in and look at the province of `{r} largest_sd`, which had the largest spread of values in terms of standard deviation.
 
